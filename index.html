@@ -246,6 +246,16 @@
   }
   .p-link.todo { border-style: dashed; border-color: var(--ink-3); color: var(--ink-3); background: transparent; font-weight: 500; }
   .p-link.todo:hover { border-color: var(--amber); color: var(--amber); }
+  .video-embed { margin: 4px 0 0; }
+  .video-frame {
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden;
+  }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .video-embed figcaption { color: var(--ink-2); font-size: .92rem; margin-top: 10px; }
+  .video-link { display: inline-flex; align-items: center; min-height: 36px; font-size: .92rem; font-weight: 600; text-decoration: none; }
+  .video-link:hover { text-decoration: underline; }
   @media (max-width: 820px) {
     .project, .project.flip { grid-template-columns: 1fr; }
     .project.flip .p-fig { order: 0; border-left: none; }
@@ -491,8 +501,14 @@
           <li><strong>Robustness checks:</strong> selectable wind model and varying flight conditions.</li>
         </ul>
         <div class="tags"><span>Python</span><span>6-DOF dynamics</span><span>PID</span><span>Guidance law</span><span>Trim &amp; linearization</span></div>
-        <!-- TODO: replace href="#" with the UAV repo URL and remove class "todo" -->
-        <a class="p-link todo" href="#" aria-label="UAV repository link to be added">Repository link — TODO</a>
+        <figure class="video-embed">
+          <div class="video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/9UmxIanFIFQ" title="UAV simulation and autopilot demonstration" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <figcaption>Screen recording of the autopilot correcting to new altitude, airspeed, and course commands set with the sliders.</figcaption>
+          <a class="video-link" href="https://youtu.be/9UmxIanFIFQ" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </figure>
+        <!-- TODO: add the UAV repository link here once the repo is uploaded -->
       </div>
     </article>
 
@@ -609,7 +625,7 @@
       <h2>Current build</h2>
       <span class="mono">STARTING JAN 2027</span>
     </div>
-    <p class="sec-sub">Build log to follow as each phase lands.</p>
+    <p class="sec-sub">Planned work, clearly labelled — a build log will follow as each phase lands.</p>
 
     <div class="build-card">
       <div class="build-top">
@@ -617,9 +633,8 @@
         <span class="in-progress">● IN PROGRESS — PARTS ORDERED DEC 2026</span>
       </div>
       <p>
-        A differential-drive mobile robot built in three phases, from low-level motor
-        control up to sensor-based obstacle avoidance. Bring-up starts in
-        January 2027 — planned work, not yet completed experience.
+        A differential-drive mobile robot built in three phases, from motor control
+        to sensor-based obstacle avoidance. This is planned work, not yet completed experience.
       </p>
       <ol class="phases">
         <li class="phase">
@@ -654,14 +669,14 @@
       <div class="card">
         <h3>Background</h3>
         <p>
-          I’m an electrical engineer moving into robotics and control, and my
-          projects span the stack: guidance laws and flight dynamics in simulation, embedded C and sensor
-          integration on hardware, and research simulation in MATLAB.
+          I’m an electrical engineer moving into robotics and control. My projects span
+          the stack: guidance laws and flight dynamics in simulation, embedded C and
+          sensor integration on hardware, and research simulation in MATLAB.
         </p>
         <p>
           The thread through all of it is verification — plotting desired vs. actual,
           instrumenting state transitions, and labelling estimates as estimates.
-          That’s the standard I want to keep building to, on real hardware.
+          That's the standard I want to keep building to, on real hardware.
         </p>
         <!-- TODO: add a headshot or lab photo here if desired -->
       </div>
